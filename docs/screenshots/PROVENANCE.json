@@ -1,0 +1,60 @@
+{
+  "capture_platform": "PPSSPP on Windows",
+  "release": "1.0.0",
+  "source_commit": "b1956539d1b2b52f3212b1ccfbdd36a92b778525",
+  "eboot_sha256": "4cabd78c6a09b2892c7ede18cf6bc85b442bfafcce20bee8217e68f2037ab0ce",
+  "resolution": [
+    480,
+    272
+  ],
+  "capture_kind": "Automated normal input and native game PNG output; battery indicator disabled in isolated settings; no retouching",
+  "hud": {
+    "battery": false,
+    "fps": false,
+    "timer": 0,
+    "progress": "Off",
+    "battery_region_checks": "passed"
+  },
+  "reference_comparison": {
+    "title": {
+      "title": 0.0,
+      "main-menu": 7.822
+    },
+    "main-menu": {
+      "title": 7.822,
+      "main-menu": 0.0
+    }
+  },
+  "frames": [
+    {
+      "image": "title.png",
+      "caption": "Title screen",
+      "sha256": "c4aedb124040fa3fd1bc148ec621b72f0274cbc9f026bf91573bc1ea7096c099"
+    },
+    {
+      "image": "main-menu.png",
+      "caption": "Main menu",
+      "sha256": "ab6c5d24b45b65608081125ba5df89083c5db61f47c74897d68d78c0e63a9352"
+    },
+    {
+      "image": "gameplay.png",
+      "caption": "Gameplay",
+      "sha256": "ae3bc1addd74855f91d3b5d958d8f9a74c710b5ec568083f3f970c7298856e1f"
+    },
+    {
+      "image": "jump.png",
+      "caption": "Jump",
+      "sha256": "d007fb7b4066c494c5fc86b0106e1061884802803c46eee676bae58a458b481d"
+    },
+    {
+      "image": "pause-en.png",
+      "caption": "Pause menu",
+      "sha256": "887235a16381e0a5ea119b77d57acd404777d68ab8a8d725e1da2507f3596765"
+    },
+    {
+      "image": "controls.png",
+      "caption": "Controls",
+      "sha256": "d3b4376572d41e4509c28c50992cd3632b1d30a5860c82e98a193a28356c0a25"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+name: PSP native build
+
+on:
+  pull_request:
+    paths: ['src/**', 'CMakeLists.txt', 'tools/**', '.github/workflows/psp-native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        dev_tools: ['OFF', 'ON']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire official toolchain
+        shell: bash
+        run: |
+          docker pull pspdev/pspdev@sha256:1fdc89bbe6344f8e8f5ce1d624d9df6401bab719a65af8e746a67f146d269668
+          docker image inspect pspdev/pspdev@sha256:1fdc89bbe6344f8e8f5ce1d624d9df6401bab719a65af8e746a67f146d269668 --format '{{index .RepoDigests 0}}' | tee toolchain-image.txt
+      - name: Compile and inspect native executable
+        shell: bash
+        env:
+          JK_DEV: ${{ matrix.dev_tools }}
+        run: |
+          image="$(cat toolchain-image.txt)"
+          mkdir -p native-ci
+          docker run --rm --network none --entrypoint /bin/sh \
+            -v "$GITHUB_WORKSPACE:/src" -w /src -e JK_DEV "$image" -ec '
+              psp-g++ --version
+              cmake --version
+              psp-cmake -S . -B native-ci/build -G "Unix Makefiles" \
+                -DCMAKE_BUILD_TYPE=Release -DJK_OPT=O2 \
+                -DJK_DEV_TOOLS="$JK_DEV" -DJK_EMBED_DEMO=OFF
+              cmake --build native-ci/build --target JumpKinglet --parallel 2
+              test -s native-ci/build/game/EBOOT.PBP
+              psp-nm --defined-only native-ci/build/JumpKinglet > native-ci/symbols.txt
+              psp-size native-ci/build/JumpKinglet > native-ci/size.txt
+              if grep -q "_binary_jumpkinglet_demo_pack" native-ci/symbols.txt; then
+                echo "Embedded demo is not permitted"; exit 1
+              fi
+              if [ "$JK_DEV" = OFF ] && grep -Eq "runPhysicalTransitions282|runEndingRun260" native-ci/symbols.txt; then
+                echo "Diagnostic suite leaked into release"; exit 1
+              fi
+              sha256sum native-ci/build/game/EBOOT.PBP > native-ci/sha256.txt
+            ' 2>&1 | tee native-ci/build.log
+          release=$(sed -n 's/^[[:space:]]*set(jumpkinglet_release "\([^"]*\)").*/\1/p' CMakeLists.txt)
+          test -n "$release"
+          title=JumpKinglet
+          if [[ "$JK_DEV" == ON ]]; then title=$(sed -n 's/^[[:space:]]*set(jumpkinglet_xmb_title "\(JK[^"]*\)").*/\1/p' CMakeLists.txt); fi
+          python3 tools/pbp_info.py native-ci/build/game/EBOOT.PBP --expect-release "$release" --expect-title "$title" | tee native-ci/pbp-info.txt
+      - name: Archive source-only compilation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: psp-native-${{ matrix.dev_tools }}-${{ github.sha }}
+          path: |
+            toolchain-image.txt
+            native-ci/build.log
+            native-ci/size.txt
+            native-ci/pbp-info.txt
+            native-ci/sha256.txt
+            native-ci/symbols.txt
+            native-ci/build/game/EBOOT.PBP
+          if-no-files-found: warn
+          retention-days: 14

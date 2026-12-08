@@ -1,0 +1,28 @@
+id,gate,evidence,acceptance,status
+"01","43 rooms 222 MHz","jk-auto281-hybrid-*.csv","candidate arm all 43, status ok, hash match, missed 0",pending_review
+"02","modes 63/511","jk-auto281-hybrid-*.csv","hybrid revalidation; individual prior PhysicalOptimize evidence",pending_review
+"03","transitions","jk-diag250-transitions.csv","303 visits plus hashes; actual natural route still manual",pending_review
+"04","battery consumption","jk-diag281-sustain.csv","36000 frames, unplugged AC, percent trend not precise power",pending_review
+"05","thermal/memory","jk-diag281-sustain.csv","battery temperature, free/largest memory and audio errors",pending_review
+"06","controls","jk-diag279-ui.csv","visual inspection",pending_review
+"07","original pause","jk-diag279-ui.csv","manual PC capture required",pending_review
+"08","readability","jk-diag279-ui.csv","visual inspection EN/ES",pending_review
+"09","menu animation","jk-diag272-ui.csv","compare original frame timestamps",pending_review
+"10","attempt/session counters","none","implementation pending; manual original specification",pending_review
+"11","ICON0/PIC1","jk-diag281-release-build.txt","manual XMB artwork review",pending_review
+"12","independent physics cases","jk-diag253-parity.csv","blocked cases remain blocked",pending_review
+"13","falls and materials","jk-diag256-falls.csv","original reference comparison plus synthetic cases",pending_review
+"14","character animation","jk-diag272-animation.csv","reference comparison required",pending_review
+"15","raven flight","jk-diag276-ring.csv","ring boundary tests; exact flight timing still pending",pending_review
+"16","NPC dialogue","jk-diag275-delta.csv","synthetic progression, source comparison pending",pending_review
+"17","equipment/secret routes","jk-diag259-inventory-save.csv","synthetic, natural route manual",pending_review
+"18","specific SFX","jk-diag275-speech.csv","API acceptance not waveform parity",pending_review
+"19","music transitions","jk-diag266-audio.csv","stream API, timing and loop parity manual",pending_review
+"20","outfit endings","jk-diag281-ending-outfits.csv","8 variants, observed vs legacy; compare reference",pending_review
+"21","ending credits/audio","jk-diag260-ending-run.csv","continuous path plus snapshots; missing geometry blocked",pending_review
+"22","natural campaign","none","manual uninterrupted controller-driven completion",pending_review
+"23","suspend HOME recovery","jk-diag256-audit.csv","isolated fault tests; real HOME/suspend manual",pending_review
+"24","installation/update","run-metadata.txt","clean staged install; migration manual",pending_review
+"25","release cleanup","jk-diag281-release-build.txt","separate dev-off compile, review linked symbols and flags",pending_review
+"26","licenses","none","manual rights audit",pending_review
+"27","release regression","jk-diag250-lifecycle.csv","review every result; no automatic release tag",pending_review

@@ -1,0 +1,137 @@
+{
+  "spawn": [
+    80,
+    1040
+  ],
+  "atlas": "knight.tga.gz",
+  "animations": {
+    "idle": {
+      "frames": [
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ]
+      ],
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "loop": true
+    },
+    "charge": {
+      "frames": [
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "loop": false
+    },
+    "rise": {
+      "frames": [
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          9
+        ]
+      ],
+      "loop": false
+    },
+    "fall": {
+      "frames": [
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "loop": false
+    },
+    "recover": {
+      "frames": [
+        [
+          15,
+          5
+        ],
+        [
+          12,
+          8
+        ]
+      ],
+      "loop": false
+    }
+  },
+  "sounds": {
+    "jump": "jump.wav",
+    "land": "land.wav"
+  },
+  "rooms": [
+    {
+      "background": "room-0.tga.gz",
+      "collision": "room-0.txt"
+    },
+    {
+      "background": "room-1.tga.gz",
+      "collision": "room-1.txt"
+    },
+    {
+      "background": "room-2.tga.gz",
+      "collision": "room-2.txt"
+    }
+  ]
+}
